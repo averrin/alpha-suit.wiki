@@ -7,3 +7,29 @@
 * Filters are based on [Filtrex](https://github.com/joewalnes/filtrex) lib. It's necessary to understand its syntax.
 * Enable `Browser advanced mode` in Compendium Browser settings. It will help you to debug your filters.
 * You may be confused by inconsistent using of `data` and `system`. In general, `system` is a modern v10 alternative to `data`. In most cases, you still can use `data`. But it doesn't work if we are speaking of compendium indexing. I made a couple of hacks to mitigate this difference. You can use either `data` and `system` everywhere, but direct `getIndex` calls.
+
+## First steps
+We will use `pf1` as an example. Please note, at the moment of its writing, this system isn't supported.
+* create file `src/systems/pf1.js` (a file name will use only by you for importing)
+With content like
+```js
+import System from "../modules/system.js";
+
+const pf1 = new System({
+  id: "pf1",  //this one MUST be the same as your `game.system.id`
+  tabs: [],
+});
+
+export default pf1;
+```
+It's a minimal viable configuration.
+
+* go to `src/systems.js` and add your system like others.
+```js
+import pf1from "./systems/pf1.js";
+addSystem(pf1);
+```
+
+* In the Alpha Browser's tab line, the tag with system ID should become purple instead of red.
+* Congratulations, your system is now supported!
+* Profit!
