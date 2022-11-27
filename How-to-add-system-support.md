@@ -3,14 +3,16 @@
 * Basic compendium filters can be done without any coding skills. But more advanced requires some js knowledge. Adding inline "info widgets" or "selected document info pages" needs at least basic Svelte skills.
 * The module is based on [TyphonJS](https://github.com/typhonjs-fvtt-demo/template-svelte-esm) so you can use its documentation to start working with Alpha Suit. TLDR: `npm install & npm run dev` then open `http://localhost:30001`
 * Do not hesitate to ask me anything in Discord: **Averrin#0374**
-* Use `dnd5e` or `pf2e` as example. This documentation can be incomplete or outdated.
+* Use [`dnd5e`](https://github.com/averrin/alpha-suit/blob/master/src/systems/dnd5e.js) or [`pf2e`](https://github.com/averrin/alpha-suit/blob/master/src/systems/pf2e.js) as example. This documentation can be incomplete or outdated.
 * Filters are based on [Filtrex](https://github.com/joewalnes/filtrex) lib. It's necessary to understand its syntax.
 * Enable `Browser advanced mode` in Compendium Browser settings. It will help you to debug your filters.
 * You may be confused by inconsistent using of `data` and `system`. In general, `system` is a modern v10 alternative to `data`. In most cases, you still can use `data`. But it doesn't work if we are speaking of compendium indexing. I made a couple of hacks to mitigate this difference. You can use either `data` and `system` everywhere, but direct `getIndex` calls.
+* Unfortunately, most of system-related change will cause full page reloading. And even worse, system-specific widgets requires manual page refresh to apply changes.
 
 ## First steps
 We will use `pf1` as an example. Please note, at the moment of its writing, this system isn't supported.
 * create file `src/systems/pf1.js` (a file name will use only by you for importing)
+
 With content like
 ```js
 import System from "../modules/system.js";
@@ -33,3 +35,19 @@ addSystem(pf1);
 * In the Alpha Browser's tab line, the tag with system ID should become purple instead of red.
 * Congratulations, your system is now supported!
 * Profit!
+
+## Tabs
+First of all, you may want to edit tab set for Compendium Browser. Let's see `pf2e` [example](https://github.com/averrin/alpha-suit/blob/master/src/systems/pf2e.js#L35).
+```js
+  tabs: [
+    ...
+    {
+      title: "Items", // Title
+      icon: "fa-solid:suitcase", // Any Icon id from https://icon-sets.iconify.design
+      type: "Item", // `metadata.type` of compendium. Will use to filter displayed items
+      subtypes: ['equipment', 'consumable', 'armor', 'weapon', 'kit', 'treasure', 'backpack'], // list of `type` of items. Also using for filtering. You can omit this field to select all subtypes
+    },
+    ...
+  ]
+```
+This one is quite straightforward but can boost your system experience.
