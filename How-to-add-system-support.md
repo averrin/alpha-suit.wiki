@@ -166,3 +166,41 @@ Now you are more or less familiar with all used concepts.
 Imported and inlined list of options. Just another way to do it.
 
 `logic` is multiselect's specific property. It affects how to build the resulting query when more than one option is selected.
+
+## Extra info widgets
+
+![vivaldi_HMaibcP3U7](https://user-images.githubusercontent.com/426007/204133822-068df0a5-5f9d-4e5c-8f91-7e8eeda8681a.png)
+
+```js
+  extraInfo: {
+    "Items": { component: ItemsData, index: ["data.price", "data.weight", "data.armor.value", "data.rarity"] },
+    "spell": { component: SpellsData },
+  },
+```
+There are two moments simultaneously.
+* `"%TAB_NAME%": {}` for the Browser. It's necessary to add all used fields to the `index` property (otherwise unimported entities will be empty).
+* `"%SUBTYPE%": {}` for the Tree. These entities are imported, so all properties are filled.
+
+Use `*Data` components from `src/systems/dnd5e` as a reference.
+
+## Selected entity info
+```js
+  selectedInfo: {
+    "Actor": {
+      "npc": { component: SelectedNPC },
+      "character": { component: SelectedCharacter },
+    },
+    "Item": {
+      "spell": { component: SelectedSpell },
+      "weapon": { component: SelectedWeapon },
+      "equipment": { component: SelectedItem },
+      "loot": { component: SelectedItem },
+      "tool": { component: SelectedItem },
+      "consumable": { component: SelectedItem },
+      "feat": { component: SelectedItem },
+    }
+  },
+```
+Here is "Type -> Subtype" structure. Please consider the fact that `item` is a svelte store. All examples support basic cases of reactive updates of the given item.
+
+Use `Selected*` components from `src/systems/dnd5e` as a reference.
