@@ -79,4 +79,35 @@ like [here](https://github.com/averrin/alpha-suit/blob/master/src/systems/pf2e.j
 Note: do not use `@` sign in aliases, it using only to replace query part before compilation.
 
 ## Filters
-The most complicated part.
+The most complicated part. Please use examples from the actual code, your brain and coding skills.
+
+If you want to tweak some logic, do it [here](https://github.com/averrin/alpha-suit/blob/master/src/view/components/FilterPanel.svelte#L29). Yeah, it's a mess, I know.  =(
+
+### Structure
+```js
+    filters: {
+        "%TAB_NAME%": {
+            "%FILTER_CATEGORY%": [
+                {%filter here%}
+            ]
+        }
+    }
+```
+![vivaldi_NukuF9ikik](https://user-images.githubusercontent.com/426007/204131704-7a13ab72-9d96-430d-b458-ad29f828f3b1.png)
+
+### Compare number
+It's a simple component, but there are some pitfalls.
+```js
+        {
+          label: "Price (gp)",
+          control: "compare-int",
+          attribute: "@data.price.value.gp" // filtrex query
+        },
+
+        {
+          label: "Weight",
+          control: "compare-int",
+          attribute: "float(@data.weight.value)"
+        },
+```
+Sometimes (more often than should be) numeric attributes are stored as strings. For correct results we should convert it into the number. Here is used `float` function. You can find list of supported functions [here](https://github.com/averrin/crew-components/blob/master/helpers.js#L128) (please, do not click this link, if you wanna keep your mind safe. You are warned.)
