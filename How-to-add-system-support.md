@@ -150,3 +150,19 @@ Just inline query as value.
 Familiar "attribute" approach and `options` as a function. It should to be a function because the `environments` variable isn't populated yet and will be built in `init` function of the `System` itself. [Here](https://github.com/averrin/alpha-suit/blob/master/src/systems/pf2e.js#L11) you can find a couple of examples how to build complex options list from the existing compendium. Sometimes it just too big to be inline.
 
 ### Multiselect
+Now you are more or less familiar with all used concepts.
+```js 
+        {
+          label: "Damage Type",
+          control: "multiselect",
+          attribute: "getDamageTypes(@data.damage)",
+          template: "${value} in ${attribute}",
+          options: [
+            { value: ``, label: "" }, // TODO: add empty option automatically
+            ...damageTypes
+          ], logic: "or"
+        },
+```
+Imported and inlined list of options. Just another way to do it.
+
+`logic` is multiselect's specific property. It affects how to build the resulting query when more than one option is selected.
