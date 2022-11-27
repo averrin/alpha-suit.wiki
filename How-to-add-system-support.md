@@ -111,3 +111,42 @@ It's a simple component, but there are some pitfalls.
         },
 ```
 Sometimes (more often than should be) numeric attributes are stored as strings. For correct results we should convert it into the number. Here is used `float` function. You can find list of supported functions [here](https://github.com/averrin/crew-components/blob/master/helpers.js#L128) (please, do not click this link, if you wanna keep your mind safe. You are warned.)
+
+### String
+If you want to search in somewhat like description, use `control: "string"`. It's a very heavy operation, use it wisely.
+```js
+        {
+          label: "Desc",
+          control: "string",
+          attribute: "@data.description.value",
+          template: "${attribute} ~= \"${value}\"",
+        },
+```
+Here we can see a new "attribute - template" approach. `template` is using to build a query using two properties: `attribute` from an entity and `value` from the control. Watch the quotation marks!
+
+### Select
+It's simple but flexible control, suitable for boolean comparisons or for the cases where no need for `or` logic. There are a couple of different ways to use this control.
+```js
+        {
+          label: "Attunement",
+          control: "select",
+          options: [
+            { value: ``, label: "" },
+            { value: `@data.attunement != 1`, label: "Not Required" },
+            { value: `@data.attunement == 1`, label: "Required" },
+          ]
+        },
+```
+Just inline query as value.
+
+```js
+        {
+          label: "Env",
+          control: "select",
+          attribute: "@data.details.environment",
+          options: () => environments,
+        },
+```
+Familiar "attribute" approach and `options` as a function. It should to be a function because the `environments` variable isn't populated yet and will be built in `init` function of the `System` itself. [Here](https://github.com/averrin/alpha-suit/blob/master/src/systems/pf2e.js#L11) you can find a couple of examples how to build complex options list from the existing compendium. Sometimes it just too big to be inline.
+
+### Multiselect
