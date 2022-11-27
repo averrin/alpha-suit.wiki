@@ -184,6 +184,9 @@ There are two moments simultaneously.
 Use `*Data` components from `src/systems/dnd5e` as a reference.
 
 ## Selected entity info
+![vivaldi_FyzZZwky8w](https://user-images.githubusercontent.com/426007/204134762-928b6522-0a24-4c86-86cc-f5fa74cd3d47.png)
+
+
 ```js
   selectedInfo: {
     "Actor": {
