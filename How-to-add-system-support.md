@@ -51,3 +51,32 @@ First of all, you may want to edit tab set for Compendium Browser. Let's see `pf
   ]
 ```
 This one is quite straightforward but can boost your system experience.
+
+## Sortings
+And again, [`pf2e`](https://github.com/averrin/alpha-suit/blob/master/src/systems/pf2e.js#L58) for the win. 
+```js
+  sortings: {
+    "Items": [ // reference to the tab's title (yeah, i know, i should make it id, but it's a title right now)
+      {
+        label: "type",  // displaying sorting's label
+        query: "@type",  // e.g `@data.details.level.value` (see inspector for the right path. Tip: right click in the inspector window will show you path in the input) or it can be an "alias" (see below).
+        asc: true, desc: true, // showing buttons for each direction
+      },
+    ],
+    "NPC": [
+      {
+        label: "level",
+        query: "@level",
+        asc: true, desc: true,
+      },
+    ]
+  },
+```
+
+## Aliases
+like [here](https://github.com/averrin/alpha-suit/blob/master/src/systems/pf2e.js#L49). It can be used in any filtrex query, even in search inputs. Beware, sometimes using a full path is better. I don't remember why and where, sorry.
+
+Note: do not use `@` sign in aliases, it using only to replace query part before compilation.
+
+## Filters
+The most complicated part.
